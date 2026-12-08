@@ -60,6 +60,7 @@ ssh_host_{{ keyType }}_key:
   file.managed:
     - name: {{ keyFile }}
     - contents_pillar: 'openssh:{{ keyType }}:private_key'
+    - show_changes: False
     - user: root
     - mode: 600
     {%- if sshd_config %}
